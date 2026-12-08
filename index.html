@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <!-- Stickwork v1.14.0 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -268,6 +269,26 @@ body.sheet #sheetBg{display:block}
 </style>
 </head>
 <body>
+<div id="ownLock" style="position:fixed;inset:0;z-index:9999;background:#161824;color:#fff;display:none;align-items:center;justify-content:center;font-family:system-ui,sans-serif;padding:16px">
+<form id="ownForm" style="max-width:320px;width:100%;text-align:center"><h2 style="margin:0 0 8px">Stickwork</h2><p style="opacity:.75;margin:0 0 16px">Private copy. Enter the owner code to continue.</p>
+<input id="ownIn" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#222536;color:#fff;font-size:16px">
+<button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#e63946;color:#fff;font-size:16px;font-weight:600">Unlock</button><p id="ownMsg" style="color:#ff8a8a;min-height:1.2em"></p></form></div>
+<script>
+(function(){
+  const OWNER_HASH="9f60faeaabed1900654af686ee7163d361c0cf87924ff64478b487a2f2bba1ae";   /* SHA-256 of the owner code; the code itself is not stored here */
+  let ok=false;try{ok=JSON.parse(localStorage.getItem("sw_owner"))===true}catch(e){}
+  if(ok)return;
+  const L=document.getElementById("ownLock");L.style.display="flex";
+  document.getElementById("ownForm").onsubmit=async e=>{
+    e.preventDefault();
+    const c=document.getElementById("ownIn").value.trim();
+    const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(c));
+    const hx=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    if(hx===OWNER_HASH){try{localStorage.setItem("sw_owner","true")}catch(err){}L.remove()}
+    else document.getElementById("ownMsg").textContent="That code is not right.";
+  };
+})();
+</script>
 <div id="upd"><span>A new version of Stickwork is ready.</span><button id="updBtn">Update</button></div>
 <header id="top">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="var(--panel)" stroke="var(--gold)" stroke-width="2.4"/><circle cx="16" cy="16" r="8.5" fill="var(--accent)"/><circle cx="16" cy="16" r="4.5" fill="var(--bg)"/><path d="M6 6 26 26M26 6 6 26" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Stickwork</span></div>
@@ -3356,7 +3377,7 @@ renderHome("lessons");
 songTime=-2;resize();requestAnimationFrame(frame);
 </script>
 <script>
-const APP_VERSION="1.14.0";
+const APP_VERSION="1.14.1";
 document.getElementById("ver").textContent="v"+APP_VERSION;
 try{
   const prev=localStorage.getItem("sw_ver");
