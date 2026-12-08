@@ -1,10 +1,19 @@
 # Publishing Stickwork on Google Play
 
+## Two copies, kept separate
+| Copy | Branch | Web address | Paywall |
+| --- | --- | --- | --- |
+| Personal (your tablet) | `main` in `subhra-neel/stickwork` | https://subhra-neel.github.io/stickwork/ | None |
+| Play Store | `play-store`, published from the `subhra-neel/stickwork-play` repo | https://subhra-neel.github.io/stickwork-play/ | 3-day trial, then one-time unlock |
+
+Every new feature is built on `main` first, then merged into `play-store`. Never merge `play-store` into `main`.
+To set up the store copy's address once: create an empty public repo named `stickwork-play`, then ask Claude to push the `play-store` branch to it as `main` and turn on GitHub Pages.
+
 Stickwork is a web app, so the Play version is a Trusted Web Activity (TWA): a thin Android shell that opens the hosted app full screen and adds Google Play Billing.
 
 ## 1. Build the Android app (once, on your laptop)
 1. Install Node.js and Java 17, then run `npm i -g @bubblewrap/cli`.
-2. In this `play` folder run `bubblewrap init --manifest https://subhra-neel.github.io/stickwork/manifest.webmanifest`, then copy the values from `twa-manifest.json` when asked (or replace the generated file with this one).
+2. In this `play` folder run `bubblewrap init --manifest https://subhra-neel.github.io/stickwork-play/manifest.webmanifest`, then copy the values from `twa-manifest.json` when asked (or replace the generated file with this one).
 3. Run `bubblewrap build`. It creates `app-release-bundle.aab` and `android.keystore`. **Back up the keystore and its password.**
 
 ## 2. Link the app to the website

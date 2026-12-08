@@ -1,6 +1,6 @@
 // Bump VERSION here and APP_VERSION in index.html together for every release.
 const VERSION = "1.15.1";
-const CACHE = "stickwork-" + VERSION;
+const CACHE = "stickworkplay-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 // Loaded only when you open a MuseScore or Guitar Pro file. Kept for offline use if it is present.
 const OPTIONAL = ["./alphatab.min.js"];
@@ -25,7 +25,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith("stickwork-") && k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith("stickworkplay-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
