@@ -1,0 +1,30 @@
+{
+  "packageId": "com.subhraneel.stickwork",
+  "host": "stickwork-store.vercel.app",
+  "name": "Stickwork \u2013 drum practice",
+  "launcherName": "Stickwork",
+  "display": "standalone",
+  "orientation": "any",
+  "themeColor": "#161824",
+  "navigationColor": "#161824",
+  "backgroundColor": "#161824",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://stickwork-store.vercel.app/icon-512.png",
+  "maskableIconUrl": "https://stickwork-store.vercel.app/icon-512.png",
+  "appVersionName": "1.15.0",
+  "appVersionCode": 1,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "stickwork"
+  },
+  "webManifestUrl": "https://stickwork-store.vercel.app/manifest.webmanifest",
+  "minSdkVersion": 23,
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  },
+  "fallbackType": "customtabs",
+  "isChromeOSOnly": false
+}

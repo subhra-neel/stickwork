@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/store/:path*", "destination": "/", "permanent": false },
+    { "source": "/store-src/:path*", "destination": "/", "permanent": false },
+    { "source": "/build-store.py", "destination": "/", "permanent": false }
+  ]
+}
